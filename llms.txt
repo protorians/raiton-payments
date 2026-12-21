@@ -1,0 +1,35 @@
+# @raiton/payments
+
+Payments and billing Bolt for Raiton: checkout, subscriptions, plans, prices, entitlements,
+invoices, taxes, refunds, dunning and reconciliation.
+
+## Install
+
+```bash
+bun add @raiton/payments
+bunx raiton payments init --capabilities plans,checkout,subscriptions --orm drizzle
+```
+
+## Capabilities
+
+- `foundation` — kernel, config, adapter, plugin, health, audit, CLI.
+- `checkout` — checkout sessions and signed webhooks.
+- `subscriptions` (requires checkout) — trials, upgrades, downgrades, cancellation, proration.
+- `plans` — plans, versions, prices, currencies and intervals.
+- `entitlements` (requires subscriptions) — boolean and limited rights per organization/user.
+- `invoices` (requires subscriptions) — invoices, payments, credit notes, refunds, accounting export.
+- `taxes` (requires invoices) — configured jurisdiction rules, exemptions and tax provider hook.
+- `dunning` (requires subscriptions) — retry schedules, grace period, suspension/cancellation.
+
+## Invariants
+
+- Card data is forbidden fail-closed.
+- Webhooks are HMAC-verified, timestamp-checked and deduplicated.
+- Secrets, tenant isolation and capabilities are fail-closed.
+- All surfaces delegate to the same kernel services and CQRS handlers.
+
+## Surfaces
+
+REST `/payments/*`, optional GraphQL, MCP (`payments.checkout`, `payments.subscribe`,
+`payments.entitlement`, `payments.invoice`), CLI (`raiton payments *`), Studio resources, jobs
+and persistence generator.

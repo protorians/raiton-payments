@@ -15,6 +15,7 @@
 
 | Capability | Description | Depends on |
 |---|---|---|
+| `foundation` | Kernel, configuration, adapter, plugin, diagnostic, audit, events and CLI. | — |
 | `checkout` | Payment sessions, payment methods and status callback. | — |
 | `subscriptions` | Subscriptions, cycles, trials, upgrades, downgrades and cancellation. | checkout |
 | `plans` | Plans, prices, currencies, intervals and billing rules. | — |
@@ -31,6 +32,26 @@
 - **CLI**: `raiton payments init`, `raiton payments plan`, `raiton payments sync`, `raiton payments doctor`.
 - **Studio**: admin resources generated from contracts.
 
+## Quick start
+
+```bash
+bun add @raiton/payments
+bunx raiton payments init --capabilities plans,checkout,subscriptions --orm drizzle
+export PAYMENTS_API_KEY="change-me"
+export PAYMENTS_WEBHOOK_SECRET="change-me"
+bunx raiton payments doctor --json
+```
+
+```ts
+import {createPaymentsKernel, MemoryPaymentsAdapter, PaymentsRuntime} from "@raiton/payments"
+
+const kernel = createPaymentsKernel(
+  {capabilities: ["foundation", "plans", "checkout", "subscriptions", "entitlements"]},
+  {adapter: new MemoryPaymentsAdapter(), validateSecrets: false},
+)
+PaymentsRuntime.use(kernel)
+```
+
 ## Dependencies
 
 - **`@raiton/auth`**: organizations, users, roles and scopes.
@@ -40,23 +61,33 @@
 - **`@raiton/vault`**: provider keys and secrets.
 - **`@raiton/studio`**: plan, subscription and invoice administration.
 
-## "Raiton Bolt 2026" standard
+## Documentation
 
-- [x] Toggleable capabilities and validated configuration.
-- [x] Adapter contract + in-memory + ORM generation.
-- [x] Schema-first contracts → REST, OpenAPI, client, MCP, structured outputs.
-- [x] CQRS, events, queues, outbox and idempotency.
-- [x] CLI, diagnostics, migrations and Studio resources.
-- [x] Vault, compliance and AI hooks.
-- [x] FR/EN documentation, tests and contract snapshots.
+- [Error catalogue](./docs/errors.md) — stable `PAYMENTS_*` codes, HTTP statuses and remediation.
+- [AGENTS.md](./AGENTS.md) — invariants and commands for agents.
+- [llms.txt](./llms.txt) — compact summary for agents.
+- [CHANGELOG.md](./CHANGELOG.md) — release history.
 
-## Getting started with SpecKit
-
-> The `.specify/` scaffold and `.agents/skills/` skills are shared from `raiton-auth`. Copy these folders into the module (or run SpecKit from the module repository) before running the commands.
+## Testing
 
 ```bash
-# From the module directory
-$speckit-clarify specs/001-payments-foundation/spec.md
-$speckit-plan specs/001-payments-foundation/spec.md
-$speckit-tasks specs/001-payments-foundation/spec.md
+bun install
+bun run typecheck
+bun test tests
 ```
+
+The suite is deterministic and offline: it uses the memory adapter, the fake provider, an
+injected clock and no real network or secrets.
+
+## Principles
+
+- Fail closed on configuration, secrets, adapters, authorization and card data.
+- No card data or secret is ever stored, logged, emitted or returned.
+- One CQRS handler per action reused by REST, GraphQL, MCP, CLI and Studio.
+- Async effects use Raiton queues, retries, idempotency and DLQ semantics.
+- Tenant and organization isolation is enforced on every read and write.
+- Optional `@raiton/*` modules are consumed through injected hooks, never statically imported.
+
+## License
+
+MIT © Protorians

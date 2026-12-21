@@ -1,6 +1,6 @@
 {
   "name": "@raiton/payments",
-  "version": "0.0.1",
+  "version": "0.1.0-beta.1",
   "description": "Payments and billing for the Raiton framework: checkout, subscriptions, plans, entitlements, invoices, taxes and dunning.",
   "repository": {
     "type": "git",
@@ -13,18 +13,51 @@
   "type": "module",
   "main": "./source/index.ts",
   "types": "./source/index.ts",
+  "bin": {
+    "raiton-payments": "source/bin/index.ts"
+  },
   "exports": {
-    ".": "./source/index.ts"
+    ".": "./source/index.ts",
+    "./core": "./source/index.ts",
+    "./contracts": "./source/cqrs/contracts.ts",
+    "./http/contracts": "./source/http/contracts.ts",
+    "./plugin": "./source/plugin.ts",
+    "./artifacts": "./source/artifacts.ts",
+    "./cli": "./source/bin/index.ts",
+    "./commands/*": "./source/commands/*.ts",
+    "./decorators": "./source/decorators.ts",
+    "./adapters/memory": "./source/adapters/memory.ts",
+    "./providers/fake": "./source/providers/fake.ts",
+    "./providers/stripe": "./source/providers/stripe.ts",
+    "./providers/paddle": "./source/providers/paddle.ts",
+    "./persistence": "./source/persistence/generator.ts",
+    "./mcp": "./source/mcp/server.ts",
+    "./agents": "./source/agents/tools.ts",
+    "./studio": "./source/studio/resources.ts",
+    "./graphql": "./source/graphql/resolvers.ts",
+    "./jobs": "./source/jobs.ts",
+    "./events": "./source/events.ts"
+  },
+  "raiton": {
+    "cli": "./main.console.ts",
+    "artifacts": "./source/artifacts.ts"
   },
   "files": [
     "source",
+    "main.console.ts",
     "README.md",
     "README.fr.md",
-    "CHANGELOG.md"
+    "docs",
+    "CHANGELOG.md",
+    "llms.txt",
+    "AGENTS.md"
   ],
   "scripts": {
     "test": "bun test tests",
     "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "commander": "^14.0.2"
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
@@ -36,6 +69,40 @@
   },
   "license": "MIT",
   "peerDependencies": {
+    "@raiton/agents": "^0.3.0",
+    "@raiton/ai": "^0.3.0",
+    "@raiton/auth": "^0.1.0",
+    "@raiton/compliance": "^0.0.1",
+    "@raiton/notify": "^0.1.0",
+    "@raiton/studio": "^0.5.0",
+    "@raiton/vault": "^0.0.1",
+    "@raiton/workflow": "^0.1.0",
     "raiton": "^6.22.0-beta.48"
+  },
+  "peerDependenciesMeta": {
+    "@raiton/agents": {
+      "optional": true
+    },
+    "@raiton/ai": {
+      "optional": true
+    },
+    "@raiton/auth": {
+      "optional": true
+    },
+    "@raiton/compliance": {
+      "optional": true
+    },
+    "@raiton/notify": {
+      "optional": true
+    },
+    "@raiton/studio": {
+      "optional": true
+    },
+    "@raiton/vault": {
+      "optional": true
+    },
+    "@raiton/workflow": {
+      "optional": true
+    }
   }
 }
