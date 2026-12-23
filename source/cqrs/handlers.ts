@@ -1,4 +1,5 @@
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {PaymentsRuntime, type PaymentsKernel} from "../kernel.ts"
 import type {PaymentsOperationContext} from "../types.ts"
 import * as C from "./contracts.ts"
@@ -17,6 +18,7 @@ function ctxOf(payload: Record<string, any>): PaymentsOperationContext {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreatePlanCommand)
 export class CreatePlanHandler {
   async handle(message: any) {
@@ -24,6 +26,7 @@ export class CreatePlanHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.UpdatePlanCommand)
 export class UpdatePlanHandler {
   async handle(message: any) {
@@ -31,6 +34,7 @@ export class UpdatePlanHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreatePriceCommand)
 export class CreatePriceHandler {
   async handle(message: any) {
@@ -38,6 +42,7 @@ export class CreatePriceHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListPlansQuery)
 export class ListPlansHandler {
   async handle(message: any) {
@@ -49,6 +54,7 @@ export class ListPlansHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateCheckoutCommand)
 export class CreateCheckoutHandler {
   async handle(message: any) {
@@ -56,6 +62,7 @@ export class CreateCheckoutHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetCheckoutSessionQuery)
 export class GetCheckoutSessionHandler {
   async handle(message: any) {
@@ -63,6 +70,7 @@ export class GetCheckoutSessionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CompleteCheckoutWebhookCommand)
 export class CompleteCheckoutWebhookHandler {
   async handle(message: any) {
@@ -70,6 +78,7 @@ export class CompleteCheckoutWebhookHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SubscribeCommand)
 export class SubscribeHandler {
   async handle(message: any) {
@@ -77,6 +86,7 @@ export class SubscribeHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.UpgradeSubscriptionCommand)
 export class UpgradeSubscriptionHandler {
   async handle(message: any) {
@@ -85,6 +95,7 @@ export class UpgradeSubscriptionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DowngradeSubscriptionCommand)
 export class DowngradeSubscriptionHandler {
   async handle(message: any) {
@@ -93,6 +104,7 @@ export class DowngradeSubscriptionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CancelSubscriptionCommand)
 export class CancelSubscriptionHandler {
   async handle(message: any) {
@@ -101,6 +113,7 @@ export class CancelSubscriptionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RenewSubscriptionCommand)
 export class RenewSubscriptionHandler {
   async handle(message: any) {
@@ -109,6 +122,7 @@ export class RenewSubscriptionHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetSubscriptionQuery)
 export class GetSubscriptionHandler {
   async handle(message: any) {
@@ -116,6 +130,7 @@ export class GetSubscriptionHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListSubscriptionsQuery)
 export class ListSubscriptionsHandler {
   async handle(message: any) {
@@ -128,6 +143,7 @@ export class ListSubscriptionsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.CheckEntitlementQuery)
 export class CheckEntitlementHandler {
   async handle(message: any) {
@@ -142,6 +158,7 @@ export class CheckEntitlementHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListEntitlementsQuery)
 export class ListEntitlementsHandler {
   async handle(message: any) {
@@ -158,6 +175,7 @@ export class ListEntitlementsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.GrantEntitlementCommand)
 export class GrantEntitlementHandler {
   async handle(message: any) {
@@ -177,6 +195,7 @@ export class GrantEntitlementHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ConsumeEntitlementCommand)
 export class ConsumeEntitlementHandler {
   async handle(message: any) {
@@ -191,6 +210,7 @@ export class ConsumeEntitlementHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateInvoiceCommand)
 export class CreateInvoiceHandler {
   async handle(message: any) {
@@ -212,6 +232,7 @@ export class CreateInvoiceHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.PayInvoiceCommand)
 export class PayInvoiceHandler {
   async handle(message: any) {
@@ -219,6 +240,7 @@ export class PayInvoiceHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetInvoiceQuery)
 export class GetInvoiceHandler {
   async handle(message: any) {
@@ -226,6 +248,7 @@ export class GetInvoiceHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListInvoicesQuery)
 export class ListInvoicesHandler {
   async handle(message: any) {
@@ -239,6 +262,7 @@ export class ListInvoicesHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreditInvoiceCommand)
 export class CreditInvoiceHandler {
   async handle(message: any) {
@@ -247,6 +271,7 @@ export class CreditInvoiceHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.VoidInvoiceCommand)
 export class VoidInvoiceHandler {
   async handle(message: any) {
@@ -255,6 +280,7 @@ export class VoidInvoiceHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ExportAccountingQuery)
 export class ExportAccountingHandler {
   async handle(message: any) {
@@ -267,6 +293,7 @@ export class ExportAccountingHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.TaxQuoteQuery)
 export class TaxQuoteHandler {
   async handle(message: any) {
@@ -281,6 +308,7 @@ export class TaxQuoteHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ProcessDunningCommand)
 export class ProcessDunningHandler {
   async handle(message: any) {
@@ -288,6 +316,7 @@ export class ProcessDunningHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListDunningQuery)
 export class ListDunningHandler {
   async handle(message: any) {
@@ -301,6 +330,7 @@ export class ListDunningHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReconcileWebhookCommand)
 export class ReconcileWebhookHandler {
   async handle(message: any) {
@@ -308,6 +338,7 @@ export class ReconcileWebhookHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ReconcileStatusQuery)
 export class ReconcileStatusHandler {
   async handle(message: any) {
@@ -320,6 +351,7 @@ export class ReconcileStatusHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DetectDriftCommand)
 export class DetectDriftHandler {
   async handle(message: any) {
@@ -327,6 +359,7 @@ export class DetectDriftHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.PaymentsHealthQuery)
 export class PaymentsHealthHandler {
   async handle() {

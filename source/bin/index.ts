@@ -4,7 +4,7 @@ import {Command} from "commander"
 import {RaitonCommands, RaitonConfig} from "raiton/core"
 import PaymentsCommandsRegistry from "./commands.registry.ts"
 
-const cli = new Command().name("raiton-payments").version("0.1.0-beta.1")
+const cli = new Command().name("raiton-payments").version("0.1.0-beta.2")
 
 try {
   await RaitonConfig.sync(process.cwd())

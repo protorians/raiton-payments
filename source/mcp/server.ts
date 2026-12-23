@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {PaymentsRuntime} from "../kernel.ts"
 import type {PaymentsOperationContext} from "../types.ts"
 
@@ -28,9 +28,10 @@ function ctxOf(
  * service as REST, GraphQL and the CLI. Scopes and rate limiting are enforced
  * by Raiton before the method runs; card data is rejected fail-closed.
  */
+@Hookable()
 @McpServer({
   name: "payments",
-  version: "0.1.0-beta.1",
+  version: "0.1.0-beta.2",
   description: "Paiements et facturation : checkout, abonnements, entitlements, factures, taxes et dunning.",
   path: "/mcp/payments",
   rateLimitPerMinute: 60,

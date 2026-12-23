@@ -65,7 +65,7 @@ export abstract class PaymentsDomainCommand extends RaitonCommand {
 export default class PaymentsCommand extends PaymentsDomainCommand {
   readonly name = "payments"
   readonly description = "Paiements et facturation (@raiton/payments)"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const payments = this.paymentsParent

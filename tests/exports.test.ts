@@ -11,7 +11,7 @@ const packageRoot = path.join(import.meta.dir, "..")
 describe("@raiton/payments public surface", () => {
   it("exposes the package barrel and stable version", () => {
     expect(pkg.PACKAGE_NAME).toBe("@raiton/payments")
-    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.1")
+    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.2")
     expect(typeof pkg.createPaymentsKernel).toBe("function")
     expect(typeof pkg.PaymentsRuntime.require).toBe("function")
     expect(pkg.MemoryPaymentsAdapter).toBeDefined()
@@ -31,7 +31,7 @@ describe("@raiton/payments public surface", () => {
   it("declares its manifest name, entry point, bridge, CLI and optional peers", async () => {
     const manifest = await Bun.file(new URL("../package.json", import.meta.url)).json()
     expect(manifest.name).toBe("@raiton/payments")
-    expect(manifest.version).toBe("0.1.0-beta.1")
+    expect(manifest.version).toBe("0.1.0-beta.2")
     expect(manifest.main).toBe("./source/index.ts")
     expect(manifest.types).toBe("./source/index.ts")
     expect(manifest.bin["raiton-payments"]).toBe("source/bin/index.ts")

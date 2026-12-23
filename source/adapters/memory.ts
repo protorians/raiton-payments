@@ -131,7 +131,7 @@ export class MemoryRepository<T extends BaseRecord> implements Repository<T> {
  */
 export class MemoryPaymentsAdapter implements PaymentsAdapter {
   readonly name = "memory"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
   readonly capabilities: CapabilityId[] = [...CAPABILITIES]
 
   readonly customers = new MemoryRepository<Customer>()

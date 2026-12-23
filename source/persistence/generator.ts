@@ -206,7 +206,7 @@ function generateAdapter(orm: Orm, capabilities: string[], entities: CanonicalEn
     "  }",
     "  return {",
     `    name: ${JSON.stringify(orm)},`,
-    "    version: \"0.1.0\",",
+    "    version: \"0.1.0-beta.2\",",
     `    capabilities: ${JSON.stringify(capabilities)},`,
     "    ...repositories,",
     "    transaction: (fn: any) => db.transaction(fn),",
